@@ -2,21 +2,8 @@
 	"Releases": [
 		{
 			"Id": "De2_922",
-			"Version": "1.01.00",
-			"DownloadUrl": "https://github.com/gercj187/De2_922/releases/download/De2_922/De2_922_v1.01.00.zip",
-			"changelog": ""
-		},
-		{
-			"Id": "De2_922",
-			"Version": "0.02.00",
-			"DownloadUrl": "https://github.com/gercj187/De2_922/releases/download/De2_922/De2_922_v0.02.00.zip",
-			"changelog": ""
-		},
-		{
-			"Id": "De2_922",
-			"Version": "0.01.00",
-			"DownloadUrl": "https://github.com/gercj187/De2_922/releases/download/De2_922/De2_922_v0.01.00.zip",
-			"changelog": ""
+			"Version": "1.00.00",
+			"DownloadUrl": "https://github.com/gercj187/SBB-ShuntingLocos/releases/download/De2_922/De2_922_v1.00.00.zip"
 		}
 	]
 }
