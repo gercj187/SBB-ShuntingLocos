@@ -8,5 +8,5 @@
 	"ManagerVersion": "0.27.2",
 	"LoadAfter": [ "Multiplayer", "Catenary-DC" ],
 	"HomePage": "https://www.nexusmods.com/games/derailvalley/mods/1961",
-	"Repository": "https://raw.githubusercontent.com/gercj187/De2_922/refs/heads/main/repository.json"
+	"Repository": "https://raw.githubusercontent.com/gercj187/SBB-ShuntingLocos/refs/heads/main/repository.json"
 }
