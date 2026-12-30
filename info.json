@@ -1,0 +1,12 @@
+{
+	"Id": "De2_922",
+	"Version": "1.00.00",
+	"DisplayName": "SBB-ShuntingLocos",
+	"Author": "CJ187, Cypress",
+	"EntryMethod": "De2_922.Main.Load",
+	"AssemblyName": "De2_922.dll",
+	"ManagerVersion": "0.27.2",
+	"LoadAfter": [ "Multiplayer", "Catenary-DC" ],
+	"HomePage": "https://www.nexusmods.com/games/derailvalley/mods/1961",
+	"Repository": "https://raw.githubusercontent.com/gercj187/De2_922/refs/heads/main/repository.json"
+}
