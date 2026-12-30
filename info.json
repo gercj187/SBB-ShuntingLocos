@@ -7,6 +7,6 @@
 	"AssemblyName": "De2_922.dll",
 	"ManagerVersion": "0.27.2",
 	"LoadAfter": [ "Multiplayer", "Catenary-DC" ],
-	"HomePage": "https://www.nexusmods.com/games/derailvalley/mods/1961",
+	"HomePage": "https://www.nexusmods.com/derailvalley/mods/1961",
 	"Repository": "https://raw.githubusercontent.com/gercj187/SBB-ShuntingLocos/refs/heads/main/repository.json"
 }
