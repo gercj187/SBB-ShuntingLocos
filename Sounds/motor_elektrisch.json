@@ -1,0 +1,47 @@
+{
+	"idle": 0.3,
+	"volume": 0.32,
+	"engine": [
+		{
+			"file": "umrichter.wav",
+			"volume": [
+				[
+					0,
+					0.55
+				],
+				[
+					0.4,
+					0.75
+				],
+				[
+					1,
+					1.0
+				]
+			],
+			"hertz": [
+				[
+					0,
+					22050
+				],
+				[
+					1,
+					26901
+				]
+			]
+		}
+	],
+	"start": "umrichter_an.wav",
+	"stop": "umrichter_aus.wav",
+	"startStopVolume": 0.3,
+	"starter": "stille.wav",
+	"drive": "fahrmotor.wav",
+	"driveVolume": 0.42,
+	"drivePitchMin": 0.4,
+	"drivePitchMax": 2.4,
+	"compressor": "kompressor.wav",
+	"hornLow": "horn_tief.wav",
+	"hornHigh": "horn_hoch.wav",
+	"hornVolume": 0.9,
+	"warning": "warnton.wav",
+	"warningLoop": "warnton_dauer.wav"
+}
