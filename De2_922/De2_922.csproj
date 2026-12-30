@@ -1,0 +1,106 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>De2_922</AssemblyName>
+    <RootNamespace>De2_922</RootNamespace>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>10</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\build\</OutputPath>
+    <DebugType>none</DebugType>
+    <!-- Spielpfad wird automatisch in ..\Directory.Build.props gesucht -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WICHTIG: keine Referenz auf MultiplayerAPI.dll - der MP-Teil liegt in De2_922.Multiplayer.dll -->
+    <Reference Include="0Harmony"><HintPath>$(DvManaged)\UnityModManager\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityModManager"><HintPath>$(DvManaged)\UnityModManager\UnityModManager.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(DvManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.ThingTypes"><HintPath>$(DvManaged)\DV.ThingTypes.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Utils"><HintPath>$(DvManaged)\DV.Utils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="I2.Localization"><HintPath>$(DvManaged)\I2.Localization.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.CabControls.Spec"><HintPath>$(DvManaged)\DV.CabControls.Spec.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Interaction"><HintPath>$(DvManaged)\DV.Interaction.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Localization"><HintPath>$(DvManaged)\DV.Localization.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.UI"><HintPath>$(DvManaged)\DV.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(DvManaged)\Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(DvManaged)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(DvManaged)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(DvManaged)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(DvManaged)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(DvManaged)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(DvManaged)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>$(DvManaged)\UnityEngine.AssetBundleModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(DvManaged)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(DvManaged)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.LayeredAudio"><HintPath>$(DvManaged)\DV.LayeredAudio.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.RailTrack"><HintPath>$(DvManaged)\DV.RailTrack.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.PointSet"><HintPath>$(DvManaged)\DV.PointSet.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.OriginShiftInfo"><HintPath>$(DvManaged)\DV.OriginShiftInfo.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="net.smkd.vector3d"><HintPath>$(DvManaged)\net.smkd.vector3d.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.Simulation"><HintPath>$(DvManaged)\DV.Simulation.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="DV.BrakeSystem"><HintPath>$(DvManaged)\DV.BrakeSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(DvManaged)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- Assets\ und Sounds\ -> eine Datei build\De2_922.bin (nur wenn sich dort etwas geändert hat). Gelesen wird sie von Pack.cs -->
+  <ItemGroup>
+    <PackFile Include="..\Assets\**\*" Exclude="..\Assets\**\Thumbs.db;..\Assets\**\desktop.ini;..\Assets\**\*.psd;..\Assets\Cab_Desk_*.png;..\Assets\Cab_Labels_aus_d.png;..\Assets\Cab_Labels_off_d.png;..\Assets\Cab_Labels_d.png" Folder="Assets" />
+    <PackFile Include="..\Sounds\*.wav;..\Sounds\*.json" Folder="Sounds" />
+  </ItemGroup>
+
+  <UsingTask TaskName="PackAssetsTask" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Files ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Target ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Text" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var list = Files.Select(f => new { Path = f.GetMetadata("FullPath"), Name = f.GetMetadata("Folder") + "/" + (f.GetMetadata("RecursiveDir") + f.GetMetadata("Filename") + f.GetMetadata("Extension")).Replace('\\', '/') })
+            .OrderBy(f => f.Name, System.StringComparer.Ordinal).ToArray();
+        byte[] head;
+        long at = 0;
+        // zwei Durchgänge: erst die Größe des Verzeichnisses, dann die echten Positionen
+        for (int pass = 0; ; pass++)
+        {
+            using (var m = new MemoryStream())
+            using (var w = new BinaryWriter(m, new UTF8Encoding(false)))
+            {
+                w.Write(0x32394544); w.Write(1); w.Write(list.Length);
+                foreach (var f in list)
+                {
+                    int length = checked((int)new FileInfo(f.Path).Length);
+                    w.Write(f.Name); w.Write(at); w.Write(length);
+                    at = (at + length + 15) / 16 * 16;
+                }
+                w.Flush();
+                head = m.ToArray();
+            }
+            at = (head.Length + 15) / 16 * 16;
+            if (pass == 1) break;
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(Target));
+        using (var o = File.Create(Target))
+        {
+            o.Write(head, 0, head.Length);
+            foreach (var f in list)
+            {
+                o.Position = (o.Position + 15) / 16 * 16;
+                using (var i = new FileStream(f.Path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) i.CopyTo(o);
+            }
+        }
+        Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High, "De2_922.bin: " + list.Length + " Dateien, " + new FileInfo(Target).Length / 1048576 + " MB");
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="PackAssets" AfterTargets="Build" Inputs="@(PackFile);$(MSBuildProjectFile)" Outputs="..\build\De2_922.bin">
+    <PackAssetsTask Files="@(PackFile)" Target="$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\build\De2_922.bin'))" />
+  </Target>
+
+</Project>
